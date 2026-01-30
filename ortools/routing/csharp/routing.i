@@ -74,6 +74,58 @@ class RoutingSearchParameters;
 #include "ortools/util/optional_boolean.pb.h"
 %}
 
+// Add needed import to RoutingGlobalsPINVOKE.cs
+%pragma(csharp) imclassimports=%{
+// Types from ConstraintSolver
+using Google.OrTools.ConstraintSolver;
+%}
+
+// Protobuf support
+PROTO_INPUT(operations_research::routing::RoutingModelParameters,
+            Google.OrTools.Routing.RoutingModelParameters,
+            parameters)
+PROTO_INPUT(operations_research::routing::RoutingSearchParameters,
+            Google.OrTools.Routing.RoutingSearchParameters,
+            search_parameters)
+PROTO2_RETURN(operations_research::routing::IteratedLocalSearchParameters,
+              Google.OrTools.Routing.IteratedLocalSearchParameters)
+PROTO2_RETURN(operations_research::routing::RoutingModelParameters,
+              Google.OrTools.Routing.RoutingModelParameters)
+PROTO2_RETURN(operations_research::routing::RoutingSearchParameters,
+              Google.OrTools.Routing.RoutingSearchParameters)
+PROTO_ENUM_RETURN(operations_research::routing::FirstSolutionStrategy::Value,
+                  Google.OrTools.Routing.FirstSolutionStrategy.Types.Value)
+PROTO_ENUM_RETURN(operations_research::routing::RoutingSearchStatus::Value,
+                  Google.OrTools.Routing.RoutingSearchStatus.Types.Value)
+
+// Add needed import to RoutingGlobals.cs
+%pragma(csharp) moduleimports=%{
+// Types from ConstraintSolver
+using Google.OrTools.ConstraintSolver;
+%}
+
+// Wrap parameters.h according to the SWIG style guide.
+%ignoreall
+%unignore operations_research::routing;
+namespace operations_research::routing {
+// parameters.h
+// IMPORTANT: These functions are global, so in .Net, they are in the
+// RoutingGlobals.cs file.
+%unignore DefaultRoutingSearchParameters;
+%unignore DefaultRoutingModelParameters;
+%unignore DefaultSecondaryRoutingSearchParameters;
+%unignore DefaultIteratedLocalSearchParameters;
+%unignore FindErrorInRoutingSearchParameters;
+%unignore FindErrorsInRoutingSearchParameters;
+}  // namespace operations_research::routing
+
+%include "ortools/routing/parameters.h"
+%unignoreall
+
+// Routing
+// Wrap routing.h according to the SWIG style guide.
+%ignoreall
+%unignore operations_research::routing;
 namespace operations_research::routing {
 
 // GlobalVehicleBreaksConstraint
@@ -217,55 +269,8 @@ using Google.OrTools.ConstraintSolver;
 
 %rename("%(camelcase)s", %$isfunction) "";
 
-// Add needed import to RoutingGlobalsPINVOKE.cs
-%pragma(csharp) imclassimports=%{
-// Types from ConstraintSolver
-using Google.OrTools.ConstraintSolver;
-%}
-
-// Protobuf support
-PROTO_INPUT(operations_research::routing::RoutingModelParameters,
-            Google.OrTools.Routing.RoutingModelParameters,
-            parameters)
-PROTO_INPUT(operations_research::routing::RoutingSearchParameters,
-            Google.OrTools.Routing.RoutingSearchParameters,
-            search_parameters)
-PROTO2_RETURN(operations_research::routing::IteratedLocalSearchParameters,
-              Google.OrTools.Routing.IteratedLocalSearchParameters)
-PROTO2_RETURN(operations_research::routing::RoutingModelParameters,
-              Google.OrTools.Routing.RoutingModelParameters)
-PROTO2_RETURN(operations_research::routing::RoutingSearchParameters,
-              Google.OrTools.Routing.RoutingSearchParameters)
-PROTO_ENUM_RETURN(operations_research::routing::FirstSolutionStrategy::Value,
-                  Google.OrTools.Routing.FirstSolutionStrategy.Types.Value)
-PROTO_ENUM_RETURN(operations_research::routing::RoutingSearchStatus::Value,
-                  Google.OrTools.Routing.RoutingSearchStatus.Types.Value)
-
-// Add needed import to RoutingGlobals.cs
-%pragma(csharp) moduleimports=%{
-// Types from ConstraintSolver
-using Google.OrTools.ConstraintSolver;
-%}
-
-// Wrap parameters.h according to the SWIG style guide.
-%ignoreall
-%unignore operations_research::routing;
-namespace operations_research::routing {
-// parameters.h
-// IMPORTANT: These functions are global, so in .Net, they are in the
-// RoutingGlobals.cs file.
-%unignore DefaultRoutingSearchParameters;
-%unignore DefaultRoutingModelParameters;
-%unignore DefaultSecondaryRoutingSearchParameters;
-%unignore DefaultIteratedLocalSearchParameters;
-%unignore FindErrorInRoutingSearchParameters;
-%unignore FindErrorsInRoutingSearchParameters;
-}  // namespace operations_research::routing
-
-%include "ortools/routing/parameters.h"
-%unignoreall
-
 // Wrap routing includes
 // TODO(user): Replace with %ignoreall/%unignoreall
 //swiglint: disable include-h-allglobals
 %include "ortools/routing/routing.h"
+%unignoreall
